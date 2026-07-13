@@ -1,0 +1,9 @@
+# Local-only dev helper (production uses Vercel's own runtime)
+dev-server.js
+# Submission docs — not part of the website
+SUBMISSION.md
+DEMO-SCRIPT.md
+# Never upload envs to the deployment
+.env
+.env.local
+.env.*.local

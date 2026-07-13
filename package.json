@@ -1,0 +1,13 @@
+{
+  "name": "cinemuse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CineMuse — an AI film mentor for passion-project short films. Watches the whole film with Google Gemini and returns an interactive time-coded critique: annotated timeline, scene breakdown, emotional story arc, craft scores, and a plot doctor.",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "deploy": "vercel --prod"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,19 @@
+# ── Secrets — NEVER commit real env files ──
+.env
+.env.*
+# keep only the placeholder template (contains no real keys)
+!.env.example
+
+# ── Vercel (project ids + pulled env) ──
+.vercel
+
+# ── Hackathon submission docs (not part of the code) ──
+SUBMISSION.md
+DEMO-SCRIPT.md
+
+# ── Local dev / dependencies / OS noise ──
+node_modules/
+.DS_Store
+*.log
+*.swp
+.*.swp

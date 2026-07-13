@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#16130f" />
+  <title>CineMuse 🎬 — the muse for your passion film</title>
+  <meta name="description" content="Upload your short film, share your intent, and get an interactive AI critique — time-coded annotations, story arc, plot doctor. Built with Google Gemini." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AC%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="spotlight" aria-hidden="true"></div>
+  <div class="cursor-light" id="cursor-light" aria-hidden="true"></div>
+  <div class="dust" id="dust" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand-lockup">
+      <div class="logo-badge">🎬</div>
+      <div>
+        <span class="brand">CineMuse</span>
+        <span class="brand-sub">the muse for your passion film</span>
+      </div>
+    </div>
+    <nav class="topbar-actions">
+      <button class="btn ghost magnetic" id="nav-new">＋ New screening</button>
+    </nav>
+  </header>
+
+  <!-- ══════════ ACT 0 · HERO ══════════ -->
+  <section class="stage hero-stage" id="hero-stage">
+    <p class="kicker hw" style="--i:0">A private screening for the film you can't stop making</p>
+    <h1 class="display" id="hero-title">
+      <span class="line"><span class="line-in" style="--i:1">EVERY FRAME</span></span>
+      <span class="line"><span class="line-in" style="--i:2">YOU MADE,</span></span>
+      <span class="line"><span class="line-in em shimmer" style="--i:3">SEEN.</span></span>
+    </h1>
+    <p class="hero-sub hw" style="--i:5">CineMuse watches your whole short film with Google Gemini —
+      then hands you a time-coded critique, an emotional arc, and a plot doctor.</p>
+    <button class="btn primary big-cta magnetic hw" style="--i:6" id="hero-cta">🎬 Enter the screening room</button>
+    <div class="scroll-cue hw" style="--i:7"><span></span></div>
+  </section>
+
+  <!-- marquee ribbon -->
+  <div class="marquee" aria-hidden="true"><div class="marquee-track">
+    <span>HOOK · PACING · STAGING · TIMING · COLOR · COMPOSITION · SOUND · STORY · THE CUT · ANTICIPATION · FOLLOW-THROUGH · </span>
+    <span>HOOK · PACING · STAGING · TIMING · COLOR · COMPOSITION · SOUND · STORY · THE CUT · ANTICIPATION · FOLLOW-THROUGH · </span>
+  </div></div>
+
+  <!-- ══════════ ACT 1 · HOW IT WORKS ══════════ -->
+  <section class="steps">
+    <div class="step" data-parallax>
+      <div class="step-num">01</div>
+      <div class="step-body">
+        <h2 class="mask"><span>Upload your film</span></h2>
+        <p>Animated or live action, up to 12 minutes. Drop the cut you've been wrestling with —
+        the rough one counts. Tell the muse your plot and what you <em>meant</em> to say.</p>
+      </div>
+    </div>
+    <div class="step" data-parallax>
+      <div class="step-num">02</div>
+      <div class="step-body">
+        <h2 class="mask"><span>The muse watches every frame</span></h2>
+        <p>Gemini screens the entire film — story beats, timing, staging, color, sound —
+        and writes time-coded notes pinned to your timeline, like a mentor sitting beside you.</p>
+      </div>
+    </div>
+    <div class="step" data-parallax>
+      <div class="step-num">03</div>
+      <div class="step-body">
+        <h2 class="mask"><span>Direct your next cut</span></h2>
+        <p>Click through annotations, read your emotional arc, take the plot doctor's rewrites —
+        then ask the muse anything. She just watched your film. She remembers all of it.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee reverse" aria-hidden="true"><div class="marquee-track">
+    <span>PASSION PROJECT · LATE NIGHTS · ONE MORE CUT · FRAME BY FRAME · MADE WITH OBSESSION · </span>
+    <span>PASSION PROJECT · LATE NIGHTS · ONE MORE CUT · FRAME BY FRAME · MADE WITH OBSESSION · </span>
+  </div></div>
+
+  <main class="shell">
+
+    <!-- ══════════ ACT 2 · THE SCREENING ROOM (composer) ══════════ -->
+    <section id="composer" class="panel act">
+      <div class="act-head"><span class="act-num">04</span><h2 class="mask"><span>The screening room</span></h2></div>
+      <p id="net-banner" class="net-banner" hidden>⚠️ Your network seems to block <b>googleapis.com</b>, which this demo uploads to.
+        Films under ~4MB can use our relay; otherwise try another network or hotspot.</p>
+
+      <div id="dropzone" class="dropzone theater" tabindex="0" role="button" aria-label="Upload your film">
+        <input id="file-input" type="file" accept="video/*" hidden />
+
+        <div class="now-showing" aria-hidden="true">
+          <span class="bulbs l"><i></i><i></i><i></i><i></i></span>
+          <span class="sign-text" id="sign-text">AWAITING&nbsp;PREMIERE</span>
+          <span class="bulbs r"><i></i><i></i><i></i><i></i></span>
+        </div>
+
+        <div class="screen-area">
+          <div class="beam" aria-hidden="true"></div>
+          <div class="silver-screen">
+            <div id="dz-empty" class="dz-empty">
+              <div class="dz-emoji">🎞️</div>
+              <p><strong>Drop your film here</strong> or click to choose</p>
+              <p class="tiny">MP4 / MOV / WebM · up to 12 min · animated or live action</p>
+            </div>
+            <video id="preview-video" playsinline muted controls hidden></video>
+          </div>
+          <div class="curtain left" aria-hidden="true"></div>
+          <div class="curtain right" aria-hidden="true"></div>
+          <div class="valance" aria-hidden="true"></div>
+        </div>
+
+        <div class="seats" aria-hidden="true">
+          <div class="seat-row"></div>
+          <div class="seat-row near"></div>
+        </div>
+
+        <div id="dz-preview" class="ticket-row" hidden>
+          <div class="ticket">
+            <span class="ticket-title">🎟️ ADMIT ONE</span>
+            <span class="ticket-cut"></span>
+            <span id="meta-duration" class="ticket-field">—</span>
+            <span id="meta-aspect" class="ticket-field">—</span>
+            <button type="button" class="btn tiny ghost magnetic" id="clear-file">change film</button>
+          </div>
+        </div>
+      </div>
+
+      <label class="field">
+        <span>The story & what you're going for <em class="muted">(your plot, your intent — the muse honors it)</em></span>
+        <textarea id="plot-input" rows="4" placeholder="e.g. “A lonely lighthouse robot falls in love with a passing storm. I want the ending to feel bittersweet, not sad — but I think my second act drags…”"></textarea>
+      </label>
+
+      <div class="field">
+        <span>What should the muse focus on?</span>
+        <div class="chips" id="focus-chips">
+          <button type="button" class="fchip active" data-v="Story & Plot">📖 Story & Plot</button>
+          <button type="button" class="fchip active" data-v="Pacing & Timing">⏱ Pacing & Timing</button>
+          <button type="button" class="fchip active" data-v="Animation / Visual Craft">✍️ Visual Craft</button>
+          <button type="button" class="fchip active" data-v="Composition & Color">🎨 Composition & Color</button>
+          <button type="button" class="fchip active" data-v="Sound & Music">🎧 Sound & Music</button>
+        </div>
+      </div>
+
+      <label class="field slim">
+        <span>Genre / style <em class="muted">(optional)</em></span>
+        <input id="genre-input" type="text" placeholder="e.g. 2D animated dramedy, stop-motion horror, anime action…" />
+      </label>
+
+      <button class="btn primary big magnetic" id="analyze-btn" disabled>🎬 Screen my film</button>
+      <p class="tiny muted center">🔒 Your film is sent to Google's Gemini for the analysis and deleted right after. Open demo — please be kind to the free quota.</p>
+      <p id="composer-error" class="error-line" hidden></p>
+    </section>
+
+    <!-- ══════════ WORKING ══════════ -->
+    <section id="working" class="panel working" hidden>
+      <div class="leader" aria-hidden="true">
+        <div class="leader-ring"></div>
+        <div class="leader-sweep"></div>
+        <div class="leader-num" id="leader-num">3</div>
+      </div>
+      <h2 id="working-title">Rolling your film…</h2>
+      <div class="progress"><div id="progress-bar" class="progress-bar"></div></div>
+      <p id="working-msg" class="muted">The muse is taking her seat…</p>
+    </section>
+
+    <!-- ══════════ ACT 3 · RESULTS ══════════ -->
+    <section id="results" class="results" hidden>
+
+      <div class="panel hero-result">
+        <div class="score-ring" id="overall-ring"><div class="inner"><b id="overall-score">–</b><small>/10</small></div></div>
+        <p class="logline" id="r-logline"></p>
+        <p class="impression" id="r-impression"></p>
+      </div>
+
+      <div class="panel act">
+        <div class="act-head"><span class="act-num">05</span><h3 class="section-h">🎯 The annotated cut <span class="hint">click a marker to jump there</span></h3></div>
+        <div class="player-wrap">
+          <video id="main-video" playsinline controls></video>
+          <div id="no-video-note" class="tiny muted" hidden>This is a saved screening — re-upload the film to scrub along with the notes.</div>
+          <div class="timeline" id="anno-timeline" role="list" aria-label="AI annotations timeline">
+            <div class="timeline-track"></div>
+            <div class="timeline-progress" id="timeline-progress"></div>
+          </div>
+          <div class="legend" id="cat-legend"></div>
+        </div>
+        <div class="anno-cards" id="anno-cards"></div>
+      </div>
+
+      <div class="panel act">
+        <div class="act-head"><span class="act-num">06</span><h3 class="section-h">🎬 Scene by scene</h3></div>
+        <div class="scene-strip" id="scene-strip"></div>
+      </div>
+
+      <div class="panel act">
+        <div class="act-head"><span class="act-num">07</span><h3 class="section-h">📈 Emotional arc <span class="hint">hover the beats · click to jump</span></h3></div>
+        <div class="arc-wrap" id="arc-chart"></div>
+      </div>
+
+      <div class="panel act">
+        <div class="act-head"><span class="act-num">08</span><h3 class="section-h">🏆 Craft report</h3></div>
+        <div id="craft-scores"></div>
+      </div>
+
+      <div class="panel doctor act">
+        <div class="act-head"><span class="act-num">09</span><h3 class="section-h">🩺 The plot doctor</h3></div>
+        <div id="plot-doctor"></div>
+      </div>
+
+      <div class="panel act" id="quick-wins-panel">
+        <div class="act-head"><span class="act-num">10</span><h3 class="section-h">⚡ Quick wins before your next cut</h3></div>
+        <ul class="bullets" id="quick-wins"></ul>
+      </div>
+      <div class="panel encourage" id="r-encourage"></div>
+
+      <div class="panel act">
+        <div class="act-head"><span class="act-num">11</span><h3 class="section-h">💬 Ask the muse <span class="hint">she just watched your film — ask anything</span></h3></div>
+        <div class="chat" id="chat-log"></div>
+        <form class="chat-row" id="chat-form">
+          <input id="chat-input" type="text" placeholder="e.g. “How would you rewrite the ending to land harder?”" autocomplete="off" />
+          <button class="btn primary magnetic" id="chat-send" type="submit">Ask</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ══════════ HISTORY ══════════ -->
+    <aside class="panel history" id="history-panel" hidden>
+      <h3 class="section-h">🗄️ My screening room</h3>
+      <div id="history-list" class="history-list"></div>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <div class="film-credits" aria-hidden="true">
+      <div class="strip s1"><div class="sprockets top"></div><div class="frames"></div><div class="sprockets bot"></div></div>
+      <div class="strip s2"><div class="sprockets top"></div><div class="frames"></div><div class="sprockets bot"></div></div>
+    </div>
+    <p class="credit-line">A <b>CINEMUSE</b> PRODUCTION</p>
+    <span>Built with ❤️‍🔥 for the DEV Weekend Challenge · powered by Google Gemini</span>
+  </footer>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>
