@@ -17,3 +17,6 @@ node_modules/
 *.log
 *.swp
 .*.swp
+
+# ── Project knowledge base — private, never in the public repo ──
+.context/

@@ -7,3 +7,4 @@ DEMO-SCRIPT.md
 .env
 .env.local
 .env.*.local
+.context
